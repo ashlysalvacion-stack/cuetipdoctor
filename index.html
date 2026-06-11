@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cue Tip Doctor — Premium Cues, Shafts &amp; Accessories</title>
+<meta name="description" content="The Cue Tip Doctor — your trusted Philippine source for premium cues, shafts, cases and chalk from Fury, Allin and more. Free delivery nationwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0E0C; --surface:#171511; --surface-2:#201C15; --line:#2C2820;
+    --gold:#D9A441; --gold-bright:#F2CD6B; --gold-deep:#A87B26;
+    --ink:#F4EFE4; --muted:#9E978A; --red:#B23A2E;
+    --r:14px; --maxw:1180px;
+    --shadow:0 24px 50px -28px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{font-family:"Barlow",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4,.display{font-family:"Oswald",sans-serif;font-weight:600;line-height:1.05;letter-spacing:.01em}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:"Oswald";font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--gold)}
+  .gold-text{color:var(--gold)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:"Oswald";font-weight:500;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;padding:.85rem 1.7rem;border-radius:8px;border:1.5px solid transparent;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));color:#1A1206}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(217,164,65,.55)}
+  .btn-gold:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* announcement */
+  .topbar{background:#0A0907;border-bottom:1px solid var(--line);text-align:center;font-family:"Oswald";font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding:9px 16px}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(15,14,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:.7rem;cursor:pointer}
+  .brand .emblem{width:40px;height:40px;flex:0 0 auto}
+  .brand .bt{font-family:"Oswald";font-weight:600;font-size:1.12rem;letter-spacing:.16em;text-transform:uppercase;line-height:1}
+  .brand .bt small{display:block;font-size:.6rem;letter-spacing:.42em;color:var(--gold);font-weight:400;margin-top:3px}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-family:"Oswald";font-size:.82rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .15s}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-right{display:flex;align-items:center;gap:1.2rem}
+  .cart-btn{position:relative;display:flex;align-items:center;gap:.45rem;cursor:pointer;color:var(--ink);background:none;border:none;font-family:"Oswald";letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;transition:color .15s}
+  .cart-btn:hover{color:var(--gold)}
+  .cart-badge{position:absolute;top:-8px;right:-12px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#1A1206;font-family:"Barlow";font-weight:700;font-size:.7rem;display:flex;align-items:center;justify-content:center;padding:0 5px;transition:transform .15s}
+  .cart-badge.empty{display:none}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.25s}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 72% 50%,rgba(217,164,65,.16),transparent 60%);z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:90px 0 96px}
+  .hero h1{font-size:clamp(2.8rem,6vw,5rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+  .hero h1 .l2{color:var(--gold)}
+  .hero p.lead{color:var(--muted);font-size:1.12rem;max-width:40ch;margin:22px 0 32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:440px}
+  .hero-visual .ring-glow{position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(217,164,65,.25);box-shadow:0 0 60px rgba(217,164,65,.12) inset}
+  .hero-cue{position:relative;z-index:2;height:420px;transform:rotate(18deg);filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+  .aimline{position:absolute;z-index:1;width:2px;height:520px;background:linear-gradient(var(--gold),transparent);transform:rotate(18deg);opacity:.5}
+
+  /* category strip */
+  .cats{border-bottom:1px solid var(--line);background:#0C0B09}
+  .cats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .cat{padding:30px 22px;border-right:1px solid var(--line);cursor:pointer;transition:background .18s;display:flex;flex-direction:column;gap:6px}
+  .cat:last-child{border-right:none}
+  .cat:hover{background:var(--surface)}
+  .cat .cn{font-family:"Oswald";font-size:1.15rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .cat .cd{font-size:.85rem;color:var(--muted)}
+  .cat:hover .cn{color:var(--gold)}
+
+  section.block{padding:92px 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:46px;flex-wrap:wrap}
+  .head h2{font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;font-weight:700}
+  .head p{color:var(--muted);max-width:46ch;margin-top:10px}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-6px);border-color:rgba(217,164,65,.5);box-shadow:var(--shadow)}
+  .card .ph{position:relative;height:230px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,rgba(217,164,65,.10),transparent 62%)}
+  .card .ph svg{height:200px}
+  .card .tag{position:absolute;top:12px;left:12px;font-family:"Oswald";font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,164,65,.4);border-radius:5px;padding:3px 8px}
+  .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;border-top:1px solid var(--line)}
+  .card h3{font-size:1.18rem;font-weight:500;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+  .card .desc{font-size:.86rem;color:var(--muted);min-height:40px;margin-bottom:14px}
+  .card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+  .price{font-family:"Oswald";font-size:1.3rem;font-weight:600;color:var(--gold)}
+  .add{font-family:"Oswald";font-weight:500;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:7px;padding:.55rem .9rem;cursor:pointer;transition:.15s;white-space:nowrap}
+  .add:hover{border-color:var(--gold);color:var(--gold)}
+  .add.in{background:var(--gold);border-color:var(--gold);color:#1A1206}
+
+  /* why band */
+  .why{background:#0C0B09;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .why .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:54px 24px}
+  .why-item{text-align:center}
+  .why-item .ic{width:46px;height:46px;margin:0 auto 14px;color:var(--gold)}
+  .why-item h4{font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .why-item p{font-size:.86rem;color:var(--muted)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about p{color:var(--muted);margin-bottom:16px;font-size:1.04rem}
+  .about p strong{color:var(--ink);font-weight:600}
+  .about-emblem{display:flex;align-items:center;justify-content:center}
+  .about-emblem svg{width:230px;filter:drop-shadow(0 20px 40px rgba(217,164,65,.18))}
+
+  /* contact */
+  .contact{background:#0C0B09;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .contact-info .line{display:flex;gap:12px;align-items:center;margin:16px 0;font-size:1rem}
+  .contact-info .line .k{color:var(--gold);font-family:"Oswald";letter-spacing:.06em;min-width:90px;text-transform:uppercase;font-size:.82rem}
+  .form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-family:"Oswald";font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{width:100%;font-family:"Barlow";font-size:.95rem;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);transition:border .15s}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .field textarea{resize:vertical;min-height:90px}
+  .form-msg{display:none;margin-top:12px;padding:.8rem 1rem;border-radius:9px;background:rgba(217,164,65,.12);color:var(--gold);font-size:.9rem}
+  .form-msg.show{display:block}
+
+  /* product detail */
+  .detail{padding:40px 0 90px}
+  .back-link{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);font-family:"Oswald";letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;cursor:pointer;margin-bottom:30px;transition:.15s}
+  .back-link:hover{color:var(--gold);gap:.7rem}
+  .detail-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+  .detail-visual{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;min-height:460px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .detail-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(217,164,65,.14),transparent 60%)}
+  .detail-visual svg{height:360px;position:relative;z-index:1;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+  .detail-cat{font-family:"Oswald";font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .detail h1{font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;font-weight:700;margin:10px 0 14px}
+  .detail-price{font-family:"Oswald";font-size:2rem;font-weight:600;color:var(--gold);margin-bottom:20px}
+  .detail .long{color:var(--muted);font-size:1.06rem;margin-bottom:24px;max-width:48ch}
+  .specs{list-style:none;margin-bottom:30px;display:grid;gap:10px}
+  .specs li{display:flex;gap:12px;align-items:flex-start;font-size:.96rem}
+  .specs li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px;flex:0 0 auto}
+  .detail-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .detail-meta{font-size:.86rem;color:var(--muted)}
+  .more{margin-top:80px}
+  .more h3{font-size:1.5rem;text-transform:uppercase;margin-bottom:24px}
+  .more-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .more-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;cursor:pointer;transition:.18s}
+  .more-card:hover{border-color:rgba(217,164,65,.5);transform:translateY(-4px)}
+  .more-card svg{height:120px;margin:0 auto 12px}
+  .more-card .mn{font-family:"Oswald";font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px}
+  .more-card .mp{color:var(--gold);font-family:"Oswald";font-weight:600}
+
+  /* cart drawer */
+  .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;transition:opacity .25s}
+  .backdrop.show{opacity:1}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;background:var(--bg);border-left:1px solid var(--line);z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+  .drawer-head h3{font-size:1.3rem;text-transform:uppercase;letter-spacing:.06em}
+  .drawer-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1}
+  .drawer-close:hover{color:var(--gold)}
+  .drawer-body{flex:1;overflow-y:auto;padding:10px 24px}
+  .cart-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .cart-item .ci-ph{width:54px;height:64px;flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cart-item .ci-ph svg{height:54px}
+  .ci-info{flex:1;min-width:0}
+  .ci-info .cn{font-family:"Oswald";font-size:.96rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.15;margin-bottom:4px}
+  .ci-info .cp{color:var(--gold);font-family:"Oswald";font-weight:600;font-size:.95rem}
+  .qty{display:inline-flex;align-items:center;gap:0;margin-top:8px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .qty button{width:28px;height:28px;background:var(--surface);border:none;color:var(--ink);cursor:pointer;font-size:1rem;line-height:1}
+  .qty button:hover{color:var(--gold)}
+  .qty span{min-width:30px;text-align:center;font-family:"Oswald";font-size:.9rem}
+  .ci-remove{background:none;border:none;color:var(--muted);font-size:.74rem;font-family:"Oswald";letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-top:8px;display:block}
+  .ci-remove:hover{color:var(--red)}
+  .cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+  .cart-empty svg{width:54px;margin:0 auto 18px;color:var(--line)}
+  .drawer-foot{padding:20px 24px;border-top:1px solid var(--line)}
+  .sub-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .sub-row .sl{font-family:"Oswald";text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.85rem}
+  .sub-row .sv{font-family:"Oswald";font-size:1.5rem;font-weight:600;color:var(--gold)}
+  .ship-note{font-size:.82rem;color:var(--muted);margin-bottom:16px}
+  .drawer-foot .btn{width:100%}
+
+  /* checkout */
+  .checkout{padding:46px 0 90px}
+  .checkout-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:24px}
+  .co-section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+  .co-section h3{font-size:1.2rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .pay-opts{display:grid;gap:10px;margin-top:6px}
+  .pay-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:9px;padding:14px 16px;cursor:pointer;transition:.15s}
+  .pay-opt:hover{border-color:rgba(217,164,65,.5)}
+  .pay-opt input{accent-color:var(--gold);width:17px;height:17px}
+  .pay-opt.sel{border-color:var(--gold);background:rgba(217,164,65,.06)}
+  .pay-opt .pn{font-family:"Oswald";letter-spacing:.04em;text-transform:uppercase;font-size:.92rem}
+  .pay-opt .pd{font-size:.8rem;color:var(--muted)}
+  .summary .si{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+  .summary .si .sn{color:var(--ink)}
+  .summary .si .sq{color:var(--muted);font-size:.84rem}
+  .summary .si .sp{font-family:"Oswald";color:var(--gold);font-weight:500;white-space:nowrap}
+  .summary .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;margin-top:6px}
+  .summary .total .tl{font-family:"Oswald";text-transform:uppercase;letter-spacing:.08em}
+  .summary .total .tv{font-family:"Oswald";font-size:1.8rem;font-weight:700;color:var(--gold)}
+  .co-msg{display:none;margin-top:8px;color:var(--red);font-size:.88rem}
+  .co-msg.show{display:block}
+
+  /* confirmation */
+  .confirm{text-align:center;max-width:560px;margin:40px auto;padding:50px 30px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+  .confirm .check{width:74px;height:74px;margin:0 auto 24px;border-radius:50%;background:rgba(217,164,65,.12);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  .confirm h2{font-size:2rem;text-transform:uppercase;margin-bottom:12px}
+  .confirm p{color:var(--muted);margin-bottom:8px}
+  .confirm .ono{font-family:"Oswald";color:var(--gold);font-size:1.2rem;letter-spacing:.1em;margin:16px 0 24px}
+
+  /* footer */
+  footer{background:#080706;border-top:1px solid var(--line);padding:56px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:36px}
+  footer .muted{color:var(--muted);font-size:.9rem;margin-top:14px;max-width:34ch}
+  .foot-col h4{font-family:"Oswald";font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .foot-col a{display:block;color:var(--muted);font-size:.92rem;margin-bottom:9px;cursor:pointer;transition:color .15s}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .nav-links{position:fixed;inset:74px 0 auto 0;background:var(--bg);flex-direction:column;gap:0;padding:8px 24px 22px;border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .3s}
+    .nav-links.open{transform:none}
+    .nav-links a{width:100%;padding:15px 0;border-bottom:1px solid var(--line)}
+    .menu-toggle{display:block}
+    .hero-grid,.about-grid,.contact-grid,.detail-grid,.checkout-grid,.foot-grid{grid-template-columns:1fr}
+    .hero-visual{min-height:320px;order:-1}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .cats .wrap,.why .wrap{grid-template-columns:repeat(2,1fr)}
+    .cat:nth-child(2){border-right:none}
+    .more-strip{grid-template-columns:repeat(2,1fr)}
+    .detail-visual{order:-1;min-height:340px}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    section.block{padding:64px 0}
+    .nav-right .cart-label{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">★ Free Delivery Nationwide · Authentic Cues, Shafts &amp; Accessories ★</div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand" data-scroll="#top">
+      <svg class="emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#0A0907" stroke="url(#g)" stroke-width="3"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="url(#g)" stroke-width="1"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CD6B"/><stop offset="1" stop-color="#A87B26"/></linearGradient></defs>
+        <path d="M24 18l3-4 5 3 5-3 3 4-2 4H26z" fill="url(#g)"/>
+        <rect x="26" y="23" width="12" height="3" rx="1" fill="#F4EFE4"/>
+        <rect x="30" y="26" width="4" height="20" rx="2" fill="#F4EFE4"/>
+        <text x="32" y="54" text-anchor="middle" font-family="Oswald,sans-serif" font-size="6" letter-spacing="1.5" fill="#F2CD6B">DOCTOR</text>
+      </svg>
+      <div class="bt">Cue Tip Doctor<small>PREMIUM BILLIARDS</small></div>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a data-filter="all" data-scroll="#shop">Shop</a>
+      <a data-filter="Cues" data-scroll="#shop">Cues</a>
+      <a data-filter="Shafts" data-scroll="#shop">Shafts</a>
+      <a data-filter="Cases" data-scroll="#shop">Cases</a>
+      <a data-scroll="#about">About</a>
+      <a data-scroll="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-label">Cart</span>
+        <span class="cart-badge empty" id="cartBadge">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="storefront">
+<span id="top"></span>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">The Cue Tip Doctor</span>
+      <h1>Precision<br>In Every <span class="l2">Shot</span></h1>
+      <p class="lead">Hand-picked cues, shafts, cases and chalk from the brands serious players trust — Fury, Allin and more. Diagnosed, dialed in, and delivered to your door.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" data-scroll="#shop">Shop the Collection</a>
+        <a class="btn btn-outline" data-scroll="#about">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring-glow"></div>
+      <div class="aimline"></div>
+      <svg class="hero-cue" viewBox="0 0 60 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="27" y="6" width="6" height="12" rx="2" fill="#F4EFE4"/>
+        <polygon points="27,18 33,18 36,210 24,210" fill="#E0C49A"/>
+        <rect x="23" y="208" width="14" height="10" fill="#D9A441"/>
+        <polygon points="24,218 36,218 40,392 20,392" fill="#2A1E16"/>
+        <rect x="19" y="330" width="22" height="12" fill="#B23A2E"/>
+        <rect x="18" y="318" width="24" height="3" fill="#D9A441"/>
+        <rect x="18" y="348" width="24" height="3" fill="#D9A441"/>
+        <rect x="19" y="392" width="22" height="9" rx="3" fill="#15100B"/>
+        <polygon points="27,18 29,18 26,210 25,210" fill="#ffffff" opacity=".18"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="cats">
+  <div class="wrap">
+    <div class="cat" data-filter="Cues" data-scroll="#shop"><span class="cn">Cues</span><span class="cd">Tournament-ready playing cues</span></div>
+    <div class="cat" data-filter="Shafts" data-scroll="#shop"><span class="cn">Shafts</span><span class="cd">Maple &amp; low-deflection</span></div>
+    <div class="cat" data-filter="Cases" data-scroll="#shop"><span class="cn">Cases</span><span class="cd">Hard &amp; soft, every capacity</span></div>
+    <div class="cat" data-filter="Chalk &amp; Accessories" data-scroll="#shop"><span class="cn">Chalk &amp; More</span><span class="cd">Chalk, tips &amp; care</span></div>
+  </div>
+</div>
+
+<section class="block" id="shop">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="eyebrow">The Collection</span>
+        <h2 id="shopTitle">Shop All Gear</h2>
+        <p>Authentic equipment, inspected by hand. Tap any item for full specs.</p>
+      </div>
+      <a class="btn btn-outline" id="clearFilter" hidden>View all</a>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<div class="why">
+  <div class="wrap">
+    <div class="why-item">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h4>100% Authentic</h4><p>Every cue and shaft verified — no replicas, ever.</p>
+    </div>
+    <div class="why-item">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 9h4l3 3v5h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+      <h4>Free Nationwide Delivery</h4><p>Shipped safely anywhere in the Philippines.</p>
+    </div>
+    <div class="why-item">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3"/></svg>
+      <h4>Expert Advice</h4><p>The Doctor helps you match gear to your game.</p>
+    </div>
+    <div class="why-item">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l-1 9a5 5 0 0 1-10 0z"/><path d="M9 21h6M12 16v5"/></svg>
+      <h4>Trusted Brands</h4><p>Official Fury, Allin &amp; partner products.</p>
+    </div>
+  </div>
+</div>
+
+<section class="block" id="about">
+  <div class="wrap about-grid about">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase;margin:12px 0 20px">The Doctor Is In</h2>
+      <p>The Cue Tip Doctor started at a billiard hall in <strong>Angono, Rizal</strong>, where our founder spent more time fixing friends' cues than playing his own games. A loose ferrule here, a worn tip there — word got around that he could bring a tired cue back to life.</p>
+      <p>That reputation grew into something bigger: a trusted source for the gear itself. Today we hand-pick cues, shafts, cases and chalk from makers we'd stake our name on — <strong>Fury</strong>, <strong>Allin</strong> and more — and treat every order with the same care we'd give our own break cue.</p>
+      <p>The name says it all. We don't just sell equipment; we diagnose what your game needs and make sure it leaves in perfect health.</p>
+    </div>
+    <div class="about-emblem reveal">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#0A0907" stroke="url(#g2)" stroke-width="3"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="url(#g2)" stroke-width="1"/>
+        <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CD6B"/><stop offset="1" stop-color="#A87B26"/></linearGradient></defs>
+        <path d="M23 17l3-5 6 3 6-3 3 5-2 5H25z" fill="url(#g2)"/>
+        <rect x="25" y="23" width="14" height="3.5" rx="1.5" fill="#F4EFE4"/>
+        <rect x="29.5" y="26" width="5" height="23" rx="2.5" fill="#F4EFE4"/>
+        <text x="32" y="56" text-anchor="middle" font-family="Oswald,sans-serif" font-size="5" letter-spacing="0.5" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#F2CD6B">CUE TIP DOCTOR</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="contact">
+  <section class="block">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);text-transform:uppercase;margin:12px 0 18px">Visit Or Message</h2>
+        <p style="color:var(--muted);max-width:40ch">Questions about a cue, a custom build, or your order? The Doctor replies fast.</p>
+        <div class="line"><span class="k">Location</span> Angono, Rizal, Philippines</div>
+        <div class="line"><span class="k">Phone</span> 0968 212 8061</div>
+        <div class="line"><span class="k">Facebook</span> Cue Tip Doctor</div>
+        <div class="line"><span class="k">Hours</span> Mon–Sat, 9am–7pm</div>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="field"><label for="cname">Name</label><input id="cname" type="text" placeholder="Your name"></div>
+        <div class="field"><label for="cemail">Email or FB</label><input id="cemail" type="text" placeholder="How we reach you"></div>
+        <div class="field"><label for="cmsg">Message</label><textarea id="cmsg" placeholder="What can the Doctor help with?"></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%">Send Message</button>
+        <div class="form-msg" id="contactMsg">Thanks! This is a demo form — connect it to a free service like Formspree to receive real messages.</div>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<section class="detail" id="productPage" hidden></section>
+<section class="checkout" id="checkoutView" hidden></section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" data-scroll="#top" style="display:inline-flex">
+          <svg class="emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0A0907" stroke="url(#g3)" stroke-width="3"/><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CD6B"/><stop offset="1" stop-color="#A87B26"/></linearGradient></defs><path d="M24 18l3-4 5 3 5-3 3 4-2 4H26z" fill="url(#g3)"/><rect x="26" y="23" width="12" height="3" rx="1" fill="#F4EFE4"/><rect x="30" y="26" width="4" height="20" rx="2" fill="#F4EFE4"/></svg>
+          <div class="bt">Cue Tip Doctor<small>PREMIUM BILLIARDS</small></div>
+        </div>
+        <p class="muted">Premium cues, shafts and accessories, hand-picked and delivered free nationwide from Angono, Rizal.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a data-filter="Cues" data-scroll="#shop">Cues</a>
+        <a data-filter="Shafts" data-scroll="#shop">Shafts</a>
+        <a data-filter="Cases" data-scroll="#shop">Cases</a>
+        <a data-filter="Chalk &amp; Accessories" data-scroll="#shop">Chalk &amp; Accessories</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a data-scroll="#about">About</a>
+        <a data-scroll="#contact">Contact</a>
+        <a data-scroll="#top">Free delivery</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 The Cue Tip Doctor. Demo site.</span>
+      <span>Built as a sample storefront.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="drawer-close" id="drawerClose" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot" hidden>
+    <div class="sub-row"><span class="sl">Subtotal</span><span class="sv" id="drawerSubtotal">₱0</span></div>
+    <p class="ship-note">+ Free delivery nationwide</p>
+    <button class="btn btn-gold" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<script>
+  const peso = n => "₱" + n.toLocaleString("en-PH");
+
+  /* ===== products (grounded in The Cue Tip Doctor's real listings) ===== */
+  const products = [
+    {name:"Fury TK-5 Cue", cat:"Cues", price:18500, kind:"cue",
+      desc:"Carbon-tube HT2 shaft with red wood butt.",
+      long:"A tournament-grade playing cue built around Fury's 2nd-gen HTH shaft with a carbon tube insert for a lower, more consistent deflection. The red wood butt is finished with fiber inlays and a radial joint for a rock-solid connection shot after shot.",
+      specs:["2nd Gen HTH shaft (carbon tube inserted)","12.5mm maple tip","Radial joint","White fiber ferrule","Red wood butt with inlays"]},
+    {name:"Allin A1 Wood Shaft", cat:"Shafts", price:6000, kind:"shaft",
+      desc:"Graded maple, semi-pro taper, fiber soft tip.",
+      long:"An honest, dependable maple shaft for players who want clean feedback without breaking the bank. Graded maple, a semi-pro taper and an Allin fiber soft tip that holds chalk and shape through long sessions.",
+      specs:["Graded maple wood","Allin fiber soft tip","Radial 3/8-8 joint","Semi-pro taper","12.5mm tip · 21.5mm collar"]},
+    {name:"Allin Hybrid Wood Shaft", cat:"Shafts", price:9000, kind:"shaft",
+      desc:"High-grade maple, 15\" carbon insert, low deflection.",
+      long:"The step-up shaft. High-grade maple with inlaid ring stones and a 15-inch carbon insert that drops deflection noticeably — straighter pots with less compensation, while keeping the warm feel of real wood.",
+      specs:["High-grade maple wood","Inlaid ring stones","Carbon inserted (15 inches)","Low deflection","12.5mm tip · 21.5mm collar"]},
+    {name:"Allin A12 Wood Shaft", cat:"Shafts", price:12000, kind:"shaft",
+      desc:"Selected maple, 12-piece compacted slate.",
+      long:"Our top maple shaft. Twelve pieces of compacted wood slate make for an exceptionally stable, low-warp build, finished with inlaid ring stones and an Allin fiber soft tip. For players who want the best wood feel money can buy.",
+      specs:["Selected maple wood","Inlaid ring stones","12pc wood slate compacted","Semi-pro taper","12.5mm tip · 21.5mm collar"]},
+    {name:"Allin 3x5 Hardcase", cat:"Cases", price:4500, kind:"case", color:"#2E9C9C",
+      desc:"Rigid 3-butt / 5-shaft hardcase.",
+      long:"Serious protection for serious gear. A rigid, impact-resistant 3×5 hardcase that carries three butts and five shafts, with a padded interior and adjustable shoulder strap. Available in five colors.",
+      specs:["Holds 3 butts / 5 shafts","Rigid impact-resistant shell","Padded interior lining","Adjustable shoulder strap","Available in 5 colors"]},
+    {name:"Skylight 2x4 Soft Case", cat:"Cases", price:2800, kind:"case", color:"#C2466F",
+      desc:"Lightweight 2-butt / 4-shaft soft case.",
+      long:"A light, everyday carry for players on the move. Water-resistant fabric, reflective sport accents and a front pocket for chalk and tools, with a padded strap for comfort to and from the hall.",
+      specs:["Holds 2 butts / 4 shafts","Water-resistant fabric","Reflective sport accents","Front storage pocket","Padded shoulder strap"]},
+    {name:"A10 Billiard Chalk", cat:"Chalk &amp; Accessories", price:950, kind:"chalk", color:"#2E78C9",
+      desc:"Premium high-friction chalk.",
+      long:"Engineered to coat the tip smoothly and evenly, A10 maximizes friction and cuts down miscues on high-spin and heavy English shots. The chalk the Doctor keeps in his own case.",
+      specs:["Premium high-friction formula","Smooth, even coating","Reduces miscues","Built for high-spin / heavy English","Single cube"]},
+    {name:"Allin Fiber Soft Tip", cat:"Chalk &amp; Accessories", price:350, kind:"tip", color:"#C9A06A",
+      desc:"Layered fiber tip that holds shape.",
+      long:"A layered fiber soft tip that grips chalk and keeps its dome far longer than cheap single-layer tips. A quick, affordable upgrade that transforms an aging cue.",
+      specs:["Layered fiber construction","Soft hardness rating","Holds chalk beautifully","Retains its shape","Fits 12.5–14mm"]},
+  ];
+
+  /* ===== product SVGs ===== */
+  function svgFor(p){
+    if(p.kind==="cue") return `<svg viewBox="0 0 60 280" xmlns="http://www.w3.org/2000/svg"><rect x="27" y="6" width="6" height="11" rx="2" fill="#F4EFE4"/><polygon points="27,17 33,17 35,150 25,150" fill="#E0C49A"/><rect x="24" y="148" width="12" height="8" fill="#D9A441"/><polygon points="25,156 35,156 39,262 21,262" fill="#2A1E16"/><rect x="20" y="216" width="20" height="10" fill="#B23A2E"/><rect x="19" y="206" width="22" height="3" fill="#D9A441"/><rect x="19" y="230" width="22" height="3" fill="#D9A441"/><rect x="20" y="262" width="20" height="8" rx="3" fill="#15100B"/><polygon points="27,17 29,17 27,150 26,150" fill="#fff" opacity=".18"/></svg>`;
+    if(p.kind==="shaft") return `<svg viewBox="0 0 60 280" xmlns="http://www.w3.org/2000/svg"><rect x="27" y="6" width="6" height="10" rx="2" fill="#F4EFE4"/><polygon points="27,16 33,16 36,250 24,250" fill="#E6CDA2"/><rect x="23" y="248" width="14" height="9" fill="#D9A441"/><rect x="22" y="257" width="16" height="9" rx="2" fill="#2A1E16"/><circle cx="30" cy="120" r="2" fill="#D9A441"/><circle cx="30" cy="160" r="2" fill="#D9A441"/><polygon points="27,16 29,16 27,250 26,250" fill="#fff" opacity=".2"/></svg>`;
+    if(p.kind==="case") return `<svg viewBox="0 0 120 280" xmlns="http://www.w3.org/2000/svg"><path d="M52 26 q8 -16 16 0" stroke="#0A0907" stroke-width="6" fill="none"/><rect x="36" y="26" width="48" height="226" rx="16" fill="${p.color}"/><rect x="36" y="26" width="48" height="226" rx="16" fill="none" stroke="#00000040" stroke-width="2"/><rect x="42" y="74" width="36" height="44" rx="8" fill="#00000026"/><line x1="60" y1="32" x2="60" y2="246" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/><rect x="48" y="150" width="24" height="30" rx="4" fill="#0A0907" opacity=".85"/><path d="M55 165l3 3 6-6" stroke="#D9A441" stroke-width="2" fill="none"/><rect x="36" y="26" width="22" height="226" rx="16" fill="#ffffff" opacity=".08"/></svg>`;
+    if(p.kind==="chalk") return `<svg viewBox="0 0 120 280" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="118" width="58" height="58" rx="6" fill="#0A0907"/><rect x="40" y="108" width="58" height="58" rx="6" fill="${p.color}"/><rect x="40" y="108" width="58" height="20" fill="#ffffff" opacity=".92"/><rect x="40" y="108" width="58" height="58" rx="6" fill="none" stroke="#00000040" stroke-width="2"/><circle cx="69" cy="146" r="9" fill="#ffffff" opacity=".9"/><text x="69" y="150" text-anchor="middle" font-family="Oswald,sans-serif" font-size="9" font-weight="700" fill="${p.color}">A</text><text x="69" y="123" text-anchor="middle" font-family="Oswald,sans-serif" font-size="8" font-weight="700" fill="#1a1a1a">A10</text></svg>`;
+    /* tip */
+    return `<svg viewBox="0 0 120 280" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="150" width="32" height="16" fill="#2A1E16"/><rect x="44" y="146" width="32" height="5" fill="#D9A441"/><path d="M44 146 a16 13 0 0 1 32 0 Z" fill="${p.color}"/><path d="M44 146 h32" stroke="#00000030" stroke-width="1"/><path d="M46 140 h28" stroke="#ffffff" stroke-opacity=".25" stroke-width="1"/></svg>`;
+  }
+
+  /* ===== cart state ===== */
+  const cart = {}; // index -> qty
+  const cartCount = () => Object.values(cart).reduce((a,b)=>a+b,0);
+  const cartTotal = () => Object.entries(cart).reduce((s,[i,q])=>s+products[i].price*q,0);
+
+  const badge = document.getElementById('cartBadge');
+  function syncAll(){
+    const c = cartCount();
+    badge.textContent = c;
+    badge.classList.toggle('empty', c===0);
+    document.querySelectorAll('[data-add]').forEach(b=>{
+      const i = +b.dataset.index, q = cart[i]||0, long = b.dataset.long==='1';
+      b.textContent = q>0 ? (long?`✓ In cart (${q})`:`✓ ${q} in cart`) : (long?'Add to cart':'Add');
+      b.classList.toggle('in', q>0);
+    });
+    renderDrawer();
+  }
+  function addToCart(i){ cart[i]=(cart[i]||0)+1; syncAll(); pulseBadge(); }
+  function setQty(i,q){ if(q<=0) delete cart[i]; else cart[i]=q; syncAll(); }
+  function pulseBadge(){ badge.style.transform='scale(1.3)'; setTimeout(()=>badge.style.transform='',150); }
+
+  /* ===== build grid ===== */
+  const grid = document.getElementById('productGrid');
+  let filter = "all";
+  function renderGrid(){
+    grid.innerHTML = "";
+    products.forEach((p,i)=>{
+      if(filter!=="all" && p.cat!==filter) return;
+      const card = document.createElement('div');
+      card.className = 'card reveal in';
+      card.innerHTML = `
+        <div class="ph"><span class="tag">${p.cat.replace('&amp;','&')}</span>${svgFor(p)}</div>
+        <div class="body">
+          <h3>${p.name}</h3>
+          <div class="desc">${p.desc}</div>
+          <div class="row">
+            <span class="price">${peso(p.price)}</span>
+            <button class="add" data-add data-index="${i}">Add</button>
+          </div>
+        </div>`;
+      card.querySelector('[data-add]').addEventListener('click', e=>{ e.stopPropagation(); addToCart(i); });
+      card.addEventListener('click', ()=> openProduct(i));
+      grid.appendChild(card);
+    });
+    syncAll();
+  }
+  function applyFilter(f){
+    filter = f;
+    document.getElementById('shopTitle').textContent = f==="all" ? "Shop All Gear" : f.replace('&amp;','&');
+    document.getElementById('clearFilter').hidden = (f==="all");
+    renderGrid();
+  }
+  document.getElementById('clearFilter').addEventListener('click', ()=> applyFilter("all"));
+
+  /* ===== product detail ===== */
+  const storefront = document.getElementById('storefront');
+  const productPage = document.getElementById('productPage');
+  const checkoutView = document.getElementById('checkoutView');
+  function showView(el){ [storefront,productPage,checkoutView].forEach(v=>v.hidden=true); el.hidden=false; window.scrollTo({top:0,behavior:'auto'}); }
+
+  function openProduct(i){
+    const p = products[i];
+    const others = products.map((x,idx)=>({...x,idx})).filter(x=>x.idx!==i).slice(0,4);
+    productPage.innerHTML = `
+      <div class="wrap">
+        <span class="back-link" data-back>← Back to shop</span>
+        <div class="detail-grid">
+          <div class="detail-visual">${svgFor(p)}</div>
+          <div>
+            <div class="detail-cat">${p.cat.replace('&amp;','&')}</div>
+            <h1>${p.name}</h1>
+            <div class="detail-price">${peso(p.price)}</div>
+            <p class="long">${p.long}</p>
+            <ul class="specs">${p.specs.map(s=>`<li>${s}</li>`).join('')}</ul>
+            <div class="detail-cta">
+              <button class="btn btn-gold" data-add data-long="1" data-index="${i}">Add to cart</button>
+              <span class="detail-meta">Free delivery nationwide · ships in 2–3 days</span>
+            </div>
+          </div>
+        </div>
+        <div class="more">
+          <h3>More Gear</h3>
+          <div class="more-strip">
+            ${others.map(o=>`<div class="more-card" data-open="${o.idx}">${svgFor(o)}<div class="mn">${o.name}</div><div class="mp">${peso(o.price)}</div></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    productPage.querySelector('[data-add]').addEventListener('click', ()=> addToCart(i));
+    productPage.querySelector('[data-back]').addEventListener('click', ()=>{ showView(storefront); scrollToId('#shop'); });
+    productPage.querySelectorAll('[data-open]').forEach(c=> c.addEventListener('click', ()=> openProduct(+c.dataset.open)));
+    showView(productPage);
+    syncAll();
+  }
+
+  /* ===== cart drawer ===== */
+  const drawer = document.getElementById('drawer');
+  const backdrop = document.getElementById('backdrop');
+  const drawerBody = document.getElementById('drawerBody');
+  const drawerFoot = document.getElementById('drawerFoot');
+  function openDrawer(){ backdrop.hidden=false; requestAnimationFrame(()=>{backdrop.classList.add('show');drawer.classList.add('open');}); }
+  function closeDrawer(){ backdrop.classList.remove('show'); drawer.classList.remove('open'); setTimeout(()=>backdrop.hidden=true,260); }
+  document.getElementById('cartOpen').addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  function renderDrawer(){
+    const entries = Object.entries(cart);
+    if(entries.length===0){
+      drawerBody.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Your cart is empty.</p></div>`;
+      drawerFoot.hidden = true;
+      return;
+    }
+    drawerBody.innerHTML = entries.map(([i,q])=>{
+      const p = products[i];
+      return `<div class="cart-item">
+        <div class="ci-ph">${svgFor(p)}</div>
+        <div class="ci-info">
+          <div class="cn">${p.name}</div>
+          <div class="cp">${peso(p.price)}</div>
+          <div class="qty"><button data-dec="${i}" aria-label="Decrease">−</button><span>${q}</span><button data-inc="${i}" aria-label="Increase">+</button></div>
+          <button class="ci-remove" data-rem="${i}">Remove</button>
+        </div></div>`;
+    }).join('');
+    drawerBody.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>setQty(+b.dataset.inc,(cart[b.dataset.inc]||0)+1)));
+    drawerBody.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>setQty(+b.dataset.dec,(cart[b.dataset.dec]||0)-1)));
+    drawerBody.querySelectorAll('[data-rem]').forEach(b=>b.addEventListener('click',()=>setQty(+b.dataset.rem,0)));
+    document.getElementById('drawerSubtotal').textContent = peso(cartTotal());
+    drawerFoot.hidden = false;
+  }
+
+  /* ===== checkout ===== */
+  document.getElementById('checkoutBtn').addEventListener('click', ()=>{ closeDrawer(); openCheckout(); });
+
+  function openCheckout(){
+    if(cartCount()===0) return;
+    const items = Object.entries(cart).map(([i,q])=>{
+      const p = products[i];
+      return `<div class="si"><div><div class="sn">${p.name}</div><div class="sq">Qty ${q} × ${peso(p.price)}</div></div><div class="sp">${peso(p.price*q)}</div></div>`;
+    }).join('');
+    checkoutView.innerHTML = `
+      <div class="wrap">
+        <span class="back-link" data-back>← Back to shop</span>
+        <span class="eyebrow">Checkout</span>
+        <h2 style="font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase;margin:10px 0">Complete Your Order</h2>
+        <div class="checkout-grid">
+          <div class="co-section">
+            <h3>Delivery Details</h3>
+            <div class="field"><label>Full name</label><input id="f_name" type="text" placeholder="Juan Dela Cruz"></div>
+            <div class="field"><label>Phone</label><input id="f_phone" type="text" placeholder="0917 000 0000"></div>
+            <div class="field"><label>Email or Facebook</label><input id="f_email" type="text" placeholder="How we confirm your order"></div>
+            <div class="field"><label>Complete address</label><textarea id="f_addr" placeholder="House no., street, barangay, city, province"></textarea></div>
+            <h3 style="margin-top:26px">Payment Method</h3>
+            <div class="pay-opts" id="payOpts">
+              <label class="pay-opt sel"><input type="radio" name="pay" value="GCash" checked><span><span class="pn">GCash</span><span class="pd"> — send to our number, we confirm on chat</span></span></label>
+              <label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery"><span><span class="pn">Cash on Delivery</span><span class="pd"> — pay the courier when it arrives</span></span></label>
+              <label class="pay-opt"><input type="radio" name="pay" value="Bank Transfer"><span><span class="pn">Bank Transfer</span><span class="pd"> — details sent after you order</span></span></label>
+            </div>
+          </div>
+          <div class="co-section summary">
+            <h3>Order Summary</h3>
+            ${items}
+            <div class="si"><div class="sn">Delivery</div><div class="sp" style="color:var(--ink)">Free</div></div>
+            <div class="total"><span class="tl">Total</span><span class="tv">${peso(cartTotal())}</span></div>
+            <button class="btn btn-gold" id="placeOrder" style="width:100%;margin-top:22px">Place Order</button>
+            <div class="co-msg" id="coMsg">Please fill in your name, phone and address.</div>
+          </div>
+        </div>
+      </div>`;
+    checkoutView.querySelector('[data-back]').addEventListener('click', ()=>{ showView(storefront); scrollToId('#shop'); });
+    checkoutView.querySelectorAll('.pay-opt').forEach(opt=>{
+      opt.addEventListener('click', ()=>{ checkoutView.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel')); opt.classList.add('sel'); });
+    });
+    document.getElementById('placeOrder').addEventListener('click', placeOrder);
+    showView(checkoutView);
+  }
+
+  function placeOrder(){
+    const name = document.getElementById('f_name').value.trim();
+    const phone = document.getElementById('f_phone').value.trim();
+    const addr = document.getElementById('f_addr').value.trim();
+    if(!name || !phone || !addr){ document.getElementById('coMsg').classList.add('show'); return; }
+    const pay = (checkoutView.querySelector('input[name=pay]:checked')||{}).value || "GCash";
+    const order = "CTD-" + Math.floor(10000+Math.random()*89999);
+    const total = peso(cartTotal());
+    for(const k in cart) delete cart[k];
+    syncAll();
+    checkoutView.innerHTML = `
+      <div class="wrap">
+        <div class="confirm">
+          <div class="check"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <h2>Order Placed</h2>
+          <p>Thanks, ${name}! The Doctor has your order and will message you to confirm delivery.</p>
+          <div class="ono">Order ${order}</div>
+          <p style="margin-bottom:4px"><strong style="color:var(--ink)">Total:</strong> ${total} &nbsp;·&nbsp; <strong style="color:var(--ink)">Payment:</strong> ${pay}</p>
+          <p style="margin-bottom:26px">Delivery is free, nationwide.</p>
+          <button class="btn btn-gold" data-home>Continue Shopping</button>
+        </div>
+      </div>`;
+    checkoutView.querySelector('[data-home]').addEventListener('click', ()=>{ showView(storefront); scrollToId('#shop'); });
+  }
+
+  /* ===== scrolling + nav ===== */
+  function scrollToId(sel){
+    if(sel==='#top'){ window.scrollTo({top:0,behavior:'smooth'}); return; }
+    const el = document.querySelector(sel);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('[data-scroll]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      if(el.dataset.filter){ applyFilter(el.dataset.filter==='all'?'all':el.dataset.filter.replace('&','&amp;')); }
+      if(!storefront.hidden===false || !productPage.hidden || !checkoutView.hidden){ showView(storefront); }
+      document.getElementById('navLinks').classList.remove('open');
+      requestAnimationFrame(()=> scrollToId(el.dataset.scroll));
+    });
+  });
+  document.querySelectorAll('.cat[data-filter]').forEach(c=> c.addEventListener('click', ()=> applyFilter(c.dataset.filter.replace('&','&amp;'))));
+
+  /* ===== mobile menu ===== */
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', ()=> links.classList.toggle('open'));
+
+  /* ===== contact form ===== */
+  document.getElementById('contactForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    document.getElementById('contactMsg').classList.add('show');
+    e.target.querySelectorAll('input,textarea').forEach(f=>f.value='');
+  });
+
+  /* ===== esc closes drawer ===== */
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDrawer(); });
+
+  /* ===== reveal ===== */
+  const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} }); },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+  renderGrid();
+</script>
+</body>
+</html>
